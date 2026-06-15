@@ -1,21 +1,37 @@
-
+#include <stddef.h>
 /*
 This is board struct that represents all the pieces, pawns and empty squares.
-It also contains whose turn is it.
+It also contains whose turn it is, castling rights.
+There are also functions for setting and clearing the board
 */
 
-enum Square{
-    A1, B1, C1, D1, E1, F1, G1, H1,
-    A2, B2, C2, D2, E2, F2, G2, H2,
-    A3, B3, C3, D3, E3, F3, G3, H3,
-    A4, B4, C4, D4, E4, F4, G4, H4,
-    A5, B5, C5, D5, E5, F5, G5, H5,
-    A6, B6, C6, D6, E6, F6, G6, H6,
-    A7, B7, C7, D7, E7, F7, G7, H7,
-    A8, B8, C8, D8, E8, F8, G8, H8
-};
+typedef enum {
+    EMPTY = 0,
+    W_PAWN = 1, W_KNIGHT = 2, W_BISHOP = 3, W_ROOK = 4, W_QUEEN = 5, W_KING = 6,
+    B_PAWN =-1, B_KNIGHT =-2, B_BISHOP =-3, B_ROOK =-4, B_QUEEN =-5, B_KING =-6,
+} Pieces_t;
+
+typedef enum {
+    WHITE = 0,
+    BLACK = 1,
+} Color_t;
 
 typedef struct{
+	int from_sqr;
+	int to_sqr;
+	int promotion;
+} Move;
+
+typedef struct{
+    Color_t side_to_move;
     char squares[64];
-    int side_to_move;
 } Board;
+
+//Initialisation & Lifecycle
+void board_clear(Board *pos);
+void board_setup(Board *pos, const char *fen_string);
+
+//Board manipulation
+void board_make_move(Board *pos, Move move);
+void board_copy(Board *dest, Board *src);
+
