@@ -1,8 +1,10 @@
 #include <stddef.h>
+
+#pragma once
 /*
-This is board struct that represents all the pieces, pawns and empty squares.
-It also contains whose turn it is, castling rights.
-There are also functions for setting and clearing the board
+ *This is board struct that represents all the pieces, pawns and empty squares.
+ *It also contains whose turn it is, castling rights.
+ *There are also functions for setting and clearing the board
 */
 
 typedef enum {
