@@ -1,7 +1,9 @@
 #include <stddef.h>
+#include "board.h"
 
 #pragma once
-/* The evaluator translates the raw board configuration into a single numerical advantage score.
+/*
+ * The evaluator translates the raw board configuration into a single numerical advantage score.
  * It simply inspects the board state, perform calculations and returns a result. 
 */
 
