@@ -5,36 +5,31 @@
 /*
  *This is board struct that represents all the pieces, pawns and empty squares.
  *It also contains whose turn it is, castling rights.
- *There are also functions for setting and clearing the board
+ *There are also functions for setting and clearing the board.
+ * For the colors I used a boolean with the logic WHITE = 0, BLACK = 1;
 */
-
-typedef enum {
-    EMPTY = 0,
-    W_PAWN = 1, W_KNIGHT = 2, W_BISHOP = 3, W_ROOK = 4, W_QUEEN = 5, W_KING = 6,
-    B_PAWN =-1, B_KNIGHT =-2, B_BISHOP =-3, B_ROOK =-4, B_QUEEN =-5, B_KING =-6,
-} Pieces_t;
-
-typedef enum {
-    WHITE = 0,
-    BLACK = 1,
-} Color_t;
 
 typedef struct{
 	int from_sqr;
 	int to_sqr;
 	int promotion;
-} Move;
+} Move_t;
 
 typedef struct{
-    Color_t side_to_move;
-    char squares[64];
-} Board;
+    int side_to_move;
+    int B_pieces[16];
+    int W_pieces[16];
+    int squares[64];
+} Board_t;
 
 //Initialisation & Lifecycle
-void board_clear(Board *pos);
-void board_setup(Board *pos, const char *fen_string);
+void board_clear(Board_t *board);
+void board_setup(Board_t *board, const char *fen_string);
+
+//Helper
+void reverse_board(Board_t *board);
 
 //Board manipulation
-void board_make_move(Board *pos, Move move);
-void board_copy(Board *dest, Board *src);
+void board_make_move(Board_t *board, Move_t move);
+void board_copy(Board_t *dest, Board_t *src);
 
