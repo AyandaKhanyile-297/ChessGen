@@ -18,8 +18,7 @@ int main(){
     //Length must be equal to 64
 	printf("Total elements: %d\n", length);
     //Player to move is White
-    int player = board->side_to_move;
-	printf("Player turn: %s\n", (player==0)? "White":"Black");
+	printf("Player turn: %s\n", (board->side_to_move==0)? "White":"Black");
     
     board_clear(board);
 	return 0;
